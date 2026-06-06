@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery App</title>
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>My Grocery Store</h1>
+        <nav>
+            <a href="{% url 'cart' %}">
+                Cart ({{ request.session.cart|length|default:0 }})
+
+            </a>
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'order_history' %}">history</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Grocery App. All rights reserved.</p>
+    </footer>
+
+    <!-- SAVE SCROLL POSITION -->
+    <script>
+        window.addEventListener("beforeunload", () => {
+            localStorage.setItem("scrollPos", window.scrollY);
+        });
+
+        window.addEventListener("load", () => {
+            let pos = localStorage.getItem("scrollPos");
+            if (pos) window.scrollTo(0, pos);
+        });
+    </script>
+
+
+    <!-- 🔥 UNIVERSAL AJAX SCRIPT FOR INDEX + CART -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        function updateCartCount(count) {
+            document.querySelectorAll(".cart-count").forEach(c => c.innerText = count);
+        }
+
+        function updateSubtotal(pid, qty) {
+            let price = document.getElementById(`price-${pid}`);
+            let subtotal = document.getElementById(`cart-subtotal-${pid}`);
+
+            if (price && subtotal) {
+                subtotal.innerText = (parseFloat(price.innerText) * qty).toFixed(2);
+            }
+        }
+
+        // HANDLE INCREASE
+        document.querySelectorAll(".increase").forEach(btn => {
+            btn.addEventListener("click", e => {
+                e.preventDefault();
+                let pid = btn.dataset.id;
+
+                fetch(`/increase/${pid}/`)
+                .then(r => r.json())
+                .then(data => {
+
+                    // Update index qty
+                    let indexQty = document.getElementById(`qty-${pid}`);
+                    if (indexQty) indexQty.innerText = data.qty;
+
+                    // Update cart qty
+                    let cartQty = document.getElementById(`cart-qty-${pid}`);
+                    if (cartQty) cartQty.innerText = data.qty;
+
+                    updateSubtotal(pid, data.qty);
+                    updateCartCount(data.total_items);
+                });
+            });
+        });
+
+        // HANDLE DECREASE
+        document.querySelectorAll(".decrease").forEach(btn => {
+            btn.addEventListener("click", e => {
+                e.preventDefault();
+                let pid = btn.dataset.id;
+
+                fetch(`/decrease/${pid}/`)
+                .then(r => r.json())
+                .then(data => {
+
+                    // Item removed?
+                    if (data.qty <= 0) {
+                        location.reload();
+                        return;
+                    }
+
+                    // Update index qty
+                    let indexQty = document.getElementById(`qty-${pid}`);
+                    if (indexQty) indexQty.innerText = data.qty;
+
+                    // Update cart qty
+                    let cartQty = document.getElementById(`cart-qty-${pid}`);
+                    if (cartQty) cartQty.innerText = data.qty;
+
+                    updateSubtotal(pid, data.qty);
+                    updateCartCount(data.total_items);
+                });
+            });
+        });
+
+    });
+
+    </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchBox = document.getElementById("live-search");
+    if (!searchBox) return;
+
+    const resultsBox = document.getElementById("search-results");
+
+    searchBox.addEventListener("keyup", function () {
+        const query = this.value.trim();
+
+        if (query.length === 0) {
+            resultsBox.innerHTML = "";
+            resultsBox.style.display = "none";
+            return;
+        }
+
+        fetch(`/live-search/?q=${query}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.results.length === 0) {
+                    resultsBox.innerHTML = "<p>No products found</p>";
+                    resultsBox.style.display = "block";
+                    return;
+                }
+
+                let html = "";
+                data.results.forEach(p => {
+                    html += `
+                        <a href="#" class="search-item">
+                            <img src="${p.image}" width="40">
+                            <span>${p.name}</span>
+                        </a>
+                    `;
+                });
+
+                resultsBox.innerHTML = html;
+                resultsBox.style.display = "block";
+            });
+    });
+});
+</script>
+
+
+</body>
+</html>

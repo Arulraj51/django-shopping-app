@@ -1,0 +1,70 @@
+{% extends "store/base.html" %}
+{% block content %}
+
+<h2>Your Cart</h2>
+
+{% if cart_items %}
+    {% for item in cart_items %}
+    <div class="cart-row">
+        
+        <img src="{{ item.url }}" width="80">
+
+        <div>
+            <h3>{{ item.name }}</h3>
+            <h3>{{item.id}}</h3>
+            <p>Price: ₹<span id="price-{{ item.id }}">{{ item.price }}</span></p>
+        </div>
+
+        <div class="qty-controls">
+            <a href="#" class="qty-btn decrease" data-id="{{ item.id }}">-</a>
+
+            <span class="qty" id="cart-qty-{{ item.id }}">
+                {{ item.quantity }}
+            </span>
+
+            <a href="#" class="qty-btn increase" data-id="{{ item.id }}">+</a>
+        </div>
+
+        <p>
+            Subtotal: ₹
+            <span id="cart-subtotal-{{ item.id }}">
+                {{ item.item_total }}
+            </span>
+        </p>
+
+        <a href="{% url 'remove_item' item.id %}" class="remove-btn">Remove</a>
+    </div>
+    {% endfor %}
+
+    <h2>Total: ₹<span id="cart-total">{{ total }}</span></h2>
+    <div class="checkout-box">
+        <h2>Order Summary</h2>
+
+        <p><strong>Total Amount:</strong> ₹{{ total }}</p>
+
+        <form action="{% url 'confirm_order' %}" method="POST">
+            {% csrf_token %}
+
+            <h3>Delivery Address</h3>
+            <label>Full Name</label>
+            <input type="text" name="full_name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" required minlength="10" maxlength="10">
+
+            <label>Pincode</label>
+            <input type="text" name="pincode" required minlength="6" maxlength="6">
+
+            <label>Address</label>
+            <textarea name="address" rows="3" required></textarea>
+
+            <button type="submit" class="confirm-order-btn">Confirm Order</button>
+        </form>
+    </div>
+
+
+{% else %}
+    <p>Your cart is empty.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,129 @@
+% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery App</title>
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<script>
+    // Save scroll position before leaving page
+    window.addEventListener("beforeunload", function () {
+        localStorage.setItem("scrollPos", window.scrollY);
+    });
+
+    // Restore scroll position on page load
+    window.addEventListener("load", function () {
+        let pos = localStorage.getItem("scrollPos");
+        if (pos) window.scrollTo(0, pos);
+    });
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Detect current page
+    const page = document.body.dataset.page;
+
+    // Only run AJAX on INDEX PAGE
+    if (page === "index") {
+
+        document.querySelectorAll(".increase").forEach(btn => {
+            btn.addEventListener("click", function(e){
+                e.preventDefault();
+                let pid = this.dataset.id;
+
+                fetch(`/increase/${pid}/`)
+                    .then(res => res.json())
+                    .then(data => {
+                        document.getElementById(`qty-${pid}`).innerText = data.qty;
+                    });
+            });
+        });
+
+        document.querySelectorAll(".decrease").forEach(btn => {
+            btn.addEventListener("click", function(e){
+                e.preventDefault();
+                let pid = this.dataset.id;
+
+                fetch(`/decrease/${pid}/`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.qty <= 0) {
+                            location.reload();
+                            return;
+                        }
+                        document.getElementById(`qty-${pid}`).innerText = data.qty;
+                    });
+            });
+        });
+
+    } // END index AJAX
+
+});
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // Increase quantity
+        document.querySelectorAll(".increase").forEach(function (btn) {
+            btn.addEventListener("click", function (e) {
+                e.preventDefault();
+                let pid = this.dataset.id;
+
+                fetch(`/increase/${pid}/`)
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById(`qty-${pid}`).innerText = data.qty;
+                    });
+            });
+        });
+
+        // Decrease quantity
+        document.querySelectorAll(".decrease").forEach(function (btn) {
+            btn.addEventListener("click", function (e) {
+                e.preventDefault();
+                let pid = this.dataset.id;
+
+                fetch(`/decrease/${pid}/`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.qty <= 0) {
+                            location.reload();
+                        } else {
+                            document.getElementById(`qty-${pid}`).innerText = data.qty;
+                        }
+                    });
+            });
+        });
+
+    });
+</script>
+
+
+<body data-page="{{ request.resolver_match.url_name }}">
+
+    <!-- Header -->
+    <header>
+        <h1>My Grocery Store</h1>
+        <nav>
+            <a href="{% url 'cart' %}">Cart ({{ request.session.cart|length|default:0 }})</a>
+            <a href="#">Caart</a>
+            <a href="{% url 'index' %}">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+    {% block content %}
+    {% endblock %}
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Grocery App. All rights reserved.</p>
+    </footer>
+
+
+</body>
+
+</html>
+

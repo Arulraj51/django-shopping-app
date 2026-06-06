@@ -1,0 +1,17 @@
+{% extends "store/base.html" %}
+{% block content %}
+<h2>Order {{ order.order_id }}</h2>
+<p>Status: {{ order.status }}</p>
+<p>Total: ₹{{ order.total_amount }}</p>
+<p>Address:</p>
+<pre>{{ order.address }}</pre>
+
+<h3>Items</h3>
+<ul>
+    {% for item in order.items.all %}
+        <li>{{ item.name }} — ₹{{ item.price }} × {{ item.quantity }} = ₹{{ item.subtotal }}</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'order_history' %}">Back to orders</a>
+{% endblock %}

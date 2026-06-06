@@ -1,0 +1,18 @@
+{% extends "store/base.html" %}
+{% block content %}
+<h2>Order Placed — {{ order.order_id }}</h2>
+<p>Thank you! Your order was placed successfully.</p>
+<p><strong>Order ID:</strong> {{ order.order_id }}</p>
+<p><strong>Total:</strong> ₹{{ order.total_amount }}</p>
+<p><strong>Delivery Address:</strong></p>
+<pre>{{ order.address }}</pre>
+
+<h3>Items</h3>
+<ul>
+    {% for item in order.items.all %}
+        <li>{{ item.name }} — ₹{{ item.price }} × {{ item.quantity }} = ₹{{ item.subtotal }}</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'index' %}">Continue shopping</a> | <a href="{% url 'order_detail' order.order_id %}">View order</a></p>
+{% endblock %}

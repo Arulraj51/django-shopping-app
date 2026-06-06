@@ -1,0 +1,303 @@
+/* ================= ROOT COLORS ================= */
+:root {
+    --primary: #800020;
+    --primary-dark: #5e0018;
+    --accent: #a8324a;
+    --bg: #f7f7f7;
+    --card: #ffffff;
+    --text: #333;
+    --muted: #777;
+    --border: #ddd;
+}
+
+/* ================= DARK MODE ================= */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #121212;
+        --card: #1e1e1e;
+        --text: #f1f1f1;
+        --muted: #aaa;
+        --border: #333;
+    }
+}
+
+/* ================= GLOBAL ================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ================= HEADER ================= */
+header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    padding: 18px 12px;
+    text-align: center;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+nav {
+    margin-top: 8px;
+}
+
+nav a {
+    margin: 0 10px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+/* ================= SEARCH ================= */
+.search-box {
+    padding: 15px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 16px;
+    outline: none;
+    background: var(--card);
+    color: var(--text);
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+}
+#search-results {
+    position: absolute;
+    background: black;
+    width: 100%;
+    border: 1px solid #ccc;
+    display: none;
+    z-index: 999;
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    text-decoration: none;
+    color:white;
+}
+
+.search-item:hover {
+    background: #f1f1f1;
+}
+
+/* ================= CATEGORIES ================= */
+.categories {
+    padding: 0 15px;
+}
+
+.category-list {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.category-item {
+    white-space: nowrap;
+    padding: 10px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.category-item:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ================= PRODUCTS ================= */
+.products {
+    padding: 10px 15px 40px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+/* ================= PRODUCT CARD ================= */
+/* ===== CENTER PRODUCT TEXT & CONTROLS ===== */
+
+/* Center product name */
+.product-card h3 {
+    text-align: center;
+}
+
+/* Center price */
+.product-card .price {
+    text-align: center;
+    display: block;
+}
+
+/* Center quantity controls */
+.product-card .qty-controls {
+    justify-content: center;
+}
+
+/* Center Add to Cart button */
+.product-card .btn {
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+
+.product-card {
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    font-size: 15px;
+    margin: 8px;
+}
+
+.price {
+    color: var(--primary);
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    width: calc(100% - 16px);
+    margin: 8px;
+    padding: 10px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    color: white;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* ================= CART ================= */
+.cart-row {
+    background: var(--card);
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+/* ================= QTY ================= */
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-btn {
+    padding: 6px 12px;
+    background: var(--primary);
+    color: white;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.qty-btn:active {
+    transform: scale(0.95);
+}
+
+.remove-btn {
+    color: #ff4d4d;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* ================= CHECKOUT ================= */
+.checkout-box {
+    background: var(--card);
+    padding: 16px;
+    border-radius: 14px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+.checkout-box textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+}
+
+.confirm-order-btn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    font-size: 16px;
+    border: none;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ================= DESKTOP ENHANCEMENTS ================= */
+@media (min-width: 768px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    .search-box input {
+        width: 70%;
+        margin: auto;
+        display: block;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+}
